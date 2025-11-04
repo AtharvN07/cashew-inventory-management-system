@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-file-alt"></i> Reports & Analytics</h2>
+        <p class="text-muted">Download comprehensive reports for analysis</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Products Report -->
+    <div class="col-md-4">
+        <div class="report-card">
+            <div class="report-icon" style="background: linear-gradient(135deg, var(--primary), var(--primary-light));">
+                <i class="fas fa-box"></i>
+            </div>
+            <h4>Products Report</h4>
+            <p class="text-muted">Complete inventory and pricing details</p>
+            <div class="mb-3">
+                <strong>Total Products:</strong> {{ products|length }}<br>
+                <strong>Total Stock:</strong> {{ "%.2f"|format(products|sum(attribute='quantity')) }} kg
+            </div>
+            <a href="/download_report/products" class="btn btn-primary w-100">
+                <i class="fas fa-download"></i> Download CSV
+            </a>
+        </div>
+    </div>
+
+    <!-- Sales Report -->
+    <div class="col-md-4">
+        <div class="report-card">
+            <div class="report-icon" style="background: linear-gradient(135deg, var(--success), #40916c);">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h4>Sales Report</h4>
+            <p class="text-muted">All sales transactions with calculations</p>
+            <div class="mb-3">
+                <strong>Total Sales:</strong> {{ sales|length }}<br>
+                <strong>Total Revenue:</strong> ₹{{ "%.2f"|format(sales|sum(attribute='final_amount')) }}
+            </div>
+            <a href="/download_report/sales" class="btn btn-success w-100">
+                <i class="fas fa-download"></i> Download CSV
+            </a>
+        </div>
+    </div>
+
+    <!-- Raw Materials Report -->
+    <div class="col-md-4">
+        <div class="report-card">
+            <div class="report-icon" style="background: linear-gradient(135deg, var(--warning), #e9b872);">
+                <i class="fas fa-warehouse"></i>
+            </div>
+            <h4>Raw Materials Report</h4>
+            <p class="text-muted">Raw material inventory and costs</p>
+            <div class="mb-3">
+                <strong>Total Items:</strong> {{ raw_materials|length }}<br>
+                <strong>Total Quantity:</strong> {{ "%.2f"|format(raw_materials|sum(attribute='quantity')) }} kg
+            </div>
+            <a href="/download_report/raw_materials" class="btn btn-warning w-100">
+                <i class="fas fa-download"></i> Download CSV
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Quick Statistics</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h3>{{ products|length }}</h3>
+                        <p class="text-muted mb-0">Total Products</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3>{{ sales|length }}</h3>
+                        <p class="text-muted mb-0">Total Sales</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3>₹{{ "%.2f"|format(sales|sum(attribute='final_amount')) }}</h3>
+                        <p class="text-muted mb-0">Total Revenue</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3>{{ "%.2f"|format(raw_materials|sum(attribute='quantity')) }} kg</h3>
+                        <p class="text-muted mb-0">Raw Materials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Sales - {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-shopping-cart"></i> Sales History</h2>
+    </div>
+</div>
+
+<!-- Sales Summary Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="stat-card primary">
+            <h6 class="mb-2 opacity-75">Total Sales Count</h6>
+            <h2>{{ total_sales_count }}</h2>
+            <small>All time sales transactions</small>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card success">
+            <h6 class="mb-2 opacity-75">Total Revenue</h6>
+            <h2>₹{{ "%.2f"|format(total_sales_amount) }}</h2>
+            <small>Total sales revenue</small>
+        </div>
+    </div>
+</div>
+
+<!-- Sales Table -->
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="fas fa-list"></i> All Sales</h5>
+            <a href="/download_report/sales" class="btn btn-sm btn-primary">
+                <i class="fas fa-download"></i> Download CSV
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Client</th>
+                        <th>Qty (kg)</th>
+                        <th>Price (₹)</th>
+                        <th>Subtotal</th>
+                        <th>Discount</th>
+                        <th>GST</th>
+                        <th>Final Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td><strong>#{{ sale.id }}</strong></td>
+                        <td>{{ sale.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ sale.product_name }}</td>
+                        <td>{{ sale.client_name }}</td>
+                        <td>{{ "%.2f"|format(sale.quantity_sold) }}</td>
+                        <td>₹{{ "%.2f"|format(sale.selling_price) }}</td>
+                        <td>₹{{ "%.2f"|format(sale.subtotal) }}</td>
+                        <td>{{ "%.1f"|format(sale.discount_percent) }}%</td>
+                        <td>{{ "%.1f"|format(sale.gst_percent) }}%</td>
+                        <td><strong>₹{{ "%.2f"|format(sale.final_amount) }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if not sales %}
+        <div class="text-center py-5">
+            <i class="fas fa-shopping-cart fa-4x text-muted mb-3"></i>
+            <h4>No sales recorded yet</h4>
+            <p class="text-muted">Start selling products to see sales history</p>
+            <a href="/products" class="btn btn-primary">Go to Products</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

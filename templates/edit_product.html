@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product - {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-edit"></i> Edit Product</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/edit_product/{{ product.id }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Product Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               value="{{ product.name }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" 
+                                  rows="3">{{ product.description }}</textarea>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="quantity" class="form-label">Quantity (kg) *</label>
+                            <input type="number" step="0.01" class="form-control" id="quantity" 
+                                   name="quantity" value="{{ product.quantity }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cost_price" class="form-label">Cost Price (₹) *</label>
+                            <input type="number" step="0.01" class="form-control" id="cost_price" 
+                                   name="cost_price" value="{{ product.cost_price }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="selling_price" class="form-label">Selling Price (₹) *</label>
+                            <input type="number" step="0.01" class="form-control" id="selling_price" 
+                                   name="selling_price" value="{{ product.selling_price }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Profit Margin</label>
+                            <div class="form-control bg-light" id="profit_margin">
+                                {{ "%.2f"|format(product.profit_margin_percentage) }}%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Editing this product will not affect raw material inventory.
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="/products" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Product
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('cost_price').addEventListener('input', calculateMargin);
+    document.getElementById('selling_price').addEventListener('input', calculateMargin);
+
+    function calculateMargin() {
+        const costPrice = parseFloat(document.getElementById('cost_price').value) || 0;
+        const sellingPrice = parseFloat(document.getElementById('selling_price').value) || 0;
+
+        if (costPrice > 0) {
+            const margin = ((sellingPrice - costPrice) / costPrice) * 100;
+            document.getElementById('profit_margin').textContent = margin.toFixed(2) + '%';
+        }
+    }
+</script>
+{% endblock %}
